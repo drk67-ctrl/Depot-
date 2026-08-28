@@ -1,5 +1,5 @@
 /* =========================================================
-   Atelier Nova — feuille de style principale
+   Maison Vallois — feuille de style principale
    Organisation : 1. Tokens  2. Reset  3. Layout  4. Composants
                   5. Sections  6. Animations  7. Responsive
    ========================================================= */
@@ -7,19 +7,24 @@
 /* ---------- 1. Tokens ---------- */
 :root {
   /* Couleurs de marque */
-  --c-primary: #4f46e5;
-  --c-primary-dark: #4338ca;
-  --c-primary-soft: #eef2ff;
-  --c-accent: #06b6d4;
+  --c-primary: #1e5aa8;
+  --c-primary-dark: #17497f;
+  --c-primary-soft: #e8f0fb;
+  --c-accent: #f4a11c;
+
+  /* Dégradé des bandeaux d'appel à l'action : volontairement identique dans les
+     deux thèmes, pour garder un texte blanc lisible quel que soit le réglage. */
+  --c-cta-from: #16406f;
+  --c-cta-to: #2b7ac0;
 
   /* Surfaces & texte (thème clair) */
   --c-bg: #ffffff;
-  --c-bg-alt: #f6f7fb;
+  --c-bg-alt: #f4f6f9;
   --c-surface: #ffffff;
-  --c-border: #e4e6ef;
-  --c-text: #12172b;
-  --c-text-muted: #5a6180;
-  --c-shadow: 18px 40px -24px rgba(18, 23, 43, .28);
+  --c-border: #dfe4ec;
+  --c-text: #101a28;
+  --c-text-muted: #55627a;
+  --c-shadow: 18px 40px -24px rgba(16, 26, 40, .3);
 
   /* Typographie */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -40,32 +45,32 @@
 /* Thème sombre : suit le système, sauf choix explicite en clair */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --c-primary: #8b87f5;
-    --c-primary-dark: #a5a1ff;
-    --c-primary-soft: #1e1f3d;
-    --c-accent: #22d3ee;
-    --c-bg: #0c0e1a;
-    --c-bg-alt: #12142a;
-    --c-surface: #161831;
-    --c-border: #272a4a;
-    --c-text: #eef0fb;
-    --c-text-muted: #a3a9c9;
+    --c-primary: #7cb1ea;
+    --c-primary-dark: #a4cbf5;
+    --c-primary-soft: #14273f;
+    --c-accent: #f6b955;
+    --c-bg: #0a121d;
+    --c-bg-alt: #101b29;
+    --c-surface: #13202f;
+    --c-border: #23344a;
+    --c-text: #e9f0f8;
+    --c-text-muted: #9db0c8;
     --c-shadow: 18px 40px -24px rgba(0, 0, 0, .7);
   }
 }
 
 /* Thème sombre : choix explicite de l'utilisateur */
 :root[data-theme="dark"] {
-  --c-primary: #8b87f5;
-  --c-primary-dark: #a5a1ff;
-  --c-primary-soft: #1e1f3d;
-  --c-accent: #22d3ee;
-  --c-bg: #0c0e1a;
-  --c-bg-alt: #12142a;
-  --c-surface: #161831;
-  --c-border: #272a4a;
-  --c-text: #eef0fb;
-  --c-text-muted: #a3a9c9;
+  --c-primary: #7cb1ea;
+  --c-primary-dark: #a4cbf5;
+  --c-primary-soft: #14273f;
+  --c-accent: #f6b955;
+  --c-bg: #0a121d;
+  --c-bg-alt: #101b29;
+  --c-surface: #13202f;
+  --c-border: #23344a;
+  --c-text: #e9f0f8;
+  --c-text-muted: #9db0c8;
   --c-shadow: 18px 40px -24px rgba(0, 0, 0, .7);
 }
 
@@ -290,7 +295,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   place-items: center;
   width: 34px; height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+  background: linear-gradient(135deg, var(--c-primary), var(--c-cta-from));
   color: #fff;
   font-size: .95rem;
   font-weight: 800;
@@ -377,39 +382,45 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: var(--c-text-muted);
 }
 
-/* Visuel abstrait du hero (pur CSS/SVG, aucune image externe) */
+/* Visuel du hero : un nuancier, dessiné en CSS (aucune image externe) */
 .hero__visual {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(140deg,
-              color-mix(in srgb, var(--c-primary) 88%, #000),
-              var(--c-accent));
-  box-shadow: var(--c-shadow);
-  overflow: hidden;
-}
-.hero__visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, .14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .14) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(circle at 60% 40%, #000, transparent 72%);
-}
-.hero__card {
-  position: absolute;
-  left: 6%;
-  bottom: 8%;
-  right: 20%;
-  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem;
   background: var(--c-surface);
   border: 1px solid var(--c-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   box-shadow: var(--c-shadow);
 }
-.hero__card strong { display: block; font-size: 1.5rem; }
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.swatch {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  padding: .6rem;
+  border-radius: 14px;
+  background: var(--s);
+  box-shadow: inset 0 0 0 1px rgba(16, 26, 40, .14);
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #17202e;   /* les six teintes sont claires : texte foncé lisible */
+}
+.hero__card {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .85rem 1rem;
+  background: var(--c-bg-alt);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+.hero__card strong { flex: 0 0 auto; white-space: nowrap; font-size: 1.4rem; line-height: 1; color: var(--c-primary); }
 .hero__card span { font-size: .85rem; color: var(--c-text-muted); }
 
 /* Bandeau logos clients */
@@ -436,10 +447,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   display: block;
   font-size: clamp(2rem, 4vw, 2.8rem);
   line-height: 1.1;
-  background: linear-gradient(120deg, var(--c-primary), var(--c-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--c-primary);
 }
 .stat span { color: var(--c-text-muted); font-size: .95rem; }
 
@@ -470,7 +478,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   border-radius: 50%;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+  background: linear-gradient(135deg, var(--c-primary), var(--c-cta-from));
 }
 .quote figcaption small { display: block; color: var(--c-text-muted); }
 
@@ -488,8 +496,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .05em;
-  color: #fff;
-  background: var(--c-primary);
+  color: #1a1206;
+  background: var(--c-accent);
   border-radius: 999px;
 }
 .price {
@@ -553,12 +561,12 @@ td.no  { color: var(--c-text-muted); }
   border-radius: var(--radius-lg);
   text-align: center;
   color: #fff;
-  background: linear-gradient(135deg, var(--c-primary-dark), var(--c-accent));
+  background: linear-gradient(135deg, var(--c-cta-from), var(--c-cta-to));
 }
 .cta-band h2 { color: #fff; }
 .cta-band p { color: rgba(255, 255, 255, .88); max-width: 38rem; margin-inline: auto; }
-.cta-band .btn--primary { background: #fff; color: var(--c-primary-dark); }
-.cta-band .btn--primary:hover { background: #f3f4ff; color: var(--c-primary-dark); }
+.cta-band .btn--primary { background: #fff; color: var(--c-cta-from); }
+.cta-band .btn--primary:hover { background: #eef4fb; color: var(--c-cta-from); }
 
 /* Formulaire */
 .form { display: grid; gap: 1.1rem; }

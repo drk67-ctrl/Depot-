@@ -1,5 +1,5 @@
 /**
- * Atelier Nova — scripts du site.
+ * Maison Vallois — scripts du site.
  * Aucun framework, aucune dépendance externe.
  */
 (function () {
@@ -8,7 +8,7 @@
   /* --------------------------------------------------
    * Thème clair / sombre (mémorisé dans localStorage)
    * -------------------------------------------------- */
-  var STORAGE_KEY = 'nova-theme';
+  var STORAGE_KEY = 'mv-theme';
 
   function readStoredTheme() {
     try {
@@ -151,7 +151,10 @@
           var progress = Math.min((timestamp - start) / duration, 1);
           var eased = 1 - Math.pow(1 - progress, 3);
           var value = target * eased;
-          el.textContent = (target % 1 === 0 ? Math.round(value) : value.toFixed(1)) + suffix;
+          var shown = target % 1 === 0
+            ? String(Math.round(value))
+            : value.toFixed(1).replace('.', ',');   // séparateur décimal français
+          el.textContent = shown + suffix;
           if (progress < 1) requestAnimationFrame(tick);
         }
 
@@ -230,7 +233,7 @@
       if (status) {
         status.hidden = false;
         status.textContent =
-          'Merci ! Votre message a bien été pris en compte — nous répondons sous 24 h ouvrées.';
+          'Merci ! Votre demande est bien enregistrée — nous vous rappelons sous 24 h ouvrées.';
       }
       form.reset();
     });

@@ -3,16 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Atelier Nova</title>
-  <meta name="description" content="Décrivez votre projet en quelques lignes : réponse sous 24 h ouvrées, devis gratuit et sans engagement.">
-  <meta name="theme-color" content="#4f46e5">
+  <title>Contact et devis gratuit — Maison Vallois, peintre dans l'Oise</title>
+  <meta name="description" content="Demandez votre devis gratuit de peinture dans l'Oise : Beauvais, Compiègne, Creil, Senlis. Rappel sous 24 h ouvrées, devis sous 48 h.">
+  <meta name="theme-color" content="#1e5aa8">
   <link rel="canonical" href="https://exemple.fr/contact.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Contact — Atelier Nova">
-  <meta property="og:description" content="Décrivez votre projet en quelques lignes : réponse sous 24 h ouvrées, devis gratuit et sans engagement.">
+  <meta property="og:title" content="Contact et devis — Maison Vallois">
+  <meta property="og:description" content="Demandez votre devis gratuit de peinture dans l'Oise : Beauvais, Compiègne, Creil, Senlis. Rappel sous 24 h ouvrées, devis sous 48 h.">
   <meta property="og:locale" content="fr_FR">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e5aa8'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='bold' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HousePainter",
+    "name": "Maison Vallois",
+    "description": "Entreprise de peinture en bâtiment dans l'Oise : intérieur, façades, revêtements muraux et sols.",
+    "url": "https://exemple.fr/",
+    "telephone": "+33344000000",
+    "email": "contact@maison-vallois.fr",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "18 rue des Peintres",
+      "postalCode": "60000",
+      "addressLocality": "Beauvais",
+      "addressRegion": "Oise",
+      "addressCountry": "FR"
+    },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Oise (60)" },
+      { "@type": "City", "name": "Beauvais" },
+      { "@type": "City", "name": "Compiègne" },
+      { "@type": "City", "name": "Creil" },
+      { "@type": "City", "name": "Senlis" }
+    ],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu principal</a>
@@ -22,13 +55,13 @@
     <div class="container">
       <nav class="nav" aria-label="Navigation principale">
         <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">N</span>
-          Atelier Nova
+          <span class="brand__mark" aria-hidden="true">V</span>
+          Maison Vallois
         </a>
 
         <ul class="nav__links" id="nav-links">
           <li><a href="index.html">Accueil</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="services.html">Prestations</a></li>
           <li><a href="tarifs.html">Tarifs</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
           <li class="nav__cta"><a class="btn btn--primary btn--block" href="contact.html">Demander un devis</a></li>
@@ -54,9 +87,9 @@
 
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Contact</span>
-        <h1>Parlons de votre projet</h1>
-        <p>Décrivez votre besoin en quelques lignes. Nous répondons sous 24 h ouvrées, avec un premier avis honnête — même quand ce n'est pas pour nous.</p>
+        <span class="eyebrow">Contact &amp; devis</span>
+        <h1>Parlons de vos travaux</h1>
+        <p>Décrivez votre chantier en quelques lignes : nous vous rappelons sous 24 h ouvrées pour convenir d'une visite, puis vous recevez un devis détaillé sous 48 h.</p>
       </div>
     </section>
 
@@ -64,7 +97,7 @@
       <div class="container grid grid--2" style="align-items:start">
 
         <div class="card reveal">
-          <h2 style="font-size:var(--fs-h3)">Formulaire de contact</h2>
+          <h2 style="font-size:var(--fs-h3)">Demande de devis</h2>
           <p style="color:var(--c-text-muted)">Les champs suivis d'un astérisque sont obligatoires.</p>
 
           <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
@@ -83,32 +116,39 @@
             </div>
 
             <div class="field">
-              <label for="company">Entreprise</label>
-              <input type="text" id="company" name="company" autocomplete="organization">
+              <label for="phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="06 00 00 00 00">
               <span class="error" aria-live="polite"></span>
             </div>
 
             <div class="field">
-              <label for="budget">Budget envisagé</label>
-              <select id="budget" name="budget">
+              <label for="city">Commune du chantier</label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="Beauvais, Compiègne, Senlis…">
+              <span class="error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="project">Type de travaux</label>
+              <select id="project" name="project">
                 <option value="">Je ne sais pas encore</option>
-                <option value="lt-3k">Moins de 3 000 €</option>
-                <option value="3k-8k">3 000 € à 8 000 €</option>
-                <option value="8k-20k">8 000 € à 20 000 €</option>
-                <option value="gt-20k">Plus de 20 000 €</option>
+                <option value="interieur">Peinture intérieure</option>
+                <option value="facade">Façade ou extérieur</option>
+                <option value="revetement">Revêtement mural ou sol</option>
+                <option value="copro">Copropriété ou local professionnel</option>
+                <option value="autre">Autre demande</option>
               </select>
               <span class="error" aria-live="polite"></span>
             </div>
 
             <div class="field">
               <label for="message">Votre projet *</label>
-              <textarea id="message" name="message" required placeholder="Objectifs, échéance, contraintes particulières…"></textarea>
+              <textarea id="message" name="message" required placeholder="Pièces concernées, surface approximative, état des murs, échéance souhaitée…"></textarea>
               <span class="error" aria-live="polite"></span>
             </div>
 
             <button class="btn btn--primary btn--block" type="submit">Envoyer ma demande</button>
             <p style="font-size:.85rem;color:var(--c-text-muted);margin:0">
-              Vos données servent uniquement à traiter votre demande et ne sont jamais cédées à des tiers.
+              Vos données servent uniquement à traiter votre demande de devis et ne sont jamais cédées à des tiers.
             </p>
           </form>
         </div>
@@ -117,32 +157,43 @@
           <h2 style="font-size:var(--fs-h3)">Nous joindre directement</h2>
 
           <div class="info-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <div><strong>E-mail</strong><span><a href="mailto:bonjour@atelier-nova.fr">bonjour@atelier-nova.fr</a></span></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4z"/></svg>
+            <div><strong>Téléphone</strong><span><a href="tel:+33344000000">03 44 00 00 00</a> — du lundi au vendredi, 8 h à 18 h</span></div>
           </div>
 
           <div class="info-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4z"/></svg>
-            <div><strong>Téléphone</strong><span><a href="tel:+33400000000">+33 4 00 00 00 00</a> — du lundi au vendredi, 9 h à 18 h</span></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <div><strong>E-mail</strong><span><a href="mailto:contact@maison-vallois.fr">contact@maison-vallois.fr</a></span></div>
           </div>
 
           <div class="info-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <div><strong>Bureau</strong><span>12 rue de la Fabrique, 69001 Lyon<br>Sur rendez-vous</span></div>
+            <div><strong>Atelier</strong><span>18 rue des Peintres, 60000 Beauvais<br>Accueil sur rendez-vous</span></div>
           </div>
 
           <div class="info-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><strong>Délai de réponse</strong><span>Sous 24 h ouvrées, réponse d'un membre de l'équipe projet.</span></div>
+            <div><strong>Délais</strong><span>Rappel sous 24 h ouvrées, devis chiffré sous 48 h après la visite.</span></div>
           </div>
 
           <div class="card" style="margin-top:2rem">
-            <h3>Ce qui nous aide à bien vous répondre</h3>
+            <h3>Zone d'intervention</h3>
+            <p style="color:var(--c-text-muted);margin-bottom:.75rem">Tout le département de l'Oise (60), notamment :</p>
+            <ul class="checklist">
+              <li>Beauvais, Méru, Bresles, Auneuil</li>
+              <li>Clermont, Creil, Nogent-sur-Oise</li>
+              <li>Senlis, Chantilly, Pont-Sainte-Maxence</li>
+              <li>Compiègne, Noyon, Crépy-en-Valois</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top:1.5rem">
+            <h3>Pour un devis plus précis</h3>
             <ul class="checklist" style="margin-top:.75rem">
-              <li>Le contexte de votre activité</li>
-              <li>L'objectif principal du projet</li>
-              <li>Une échéance si vous en avez une</li>
-              <li>Un lien vers votre site actuel</li>
+              <li>La surface ou le nombre de pièces</li>
+              <li>L'état actuel des murs et plafonds</li>
+              <li>Logement occupé ou vide</li>
+              <li>Quelques photos, si vous en avez</li>
             </ul>
           </div>
         </div>
@@ -159,56 +210,57 @@
       <div class="footer__grid">
         <div>
           <a class="brand" href="index.html">
-            <span class="brand__mark" aria-hidden="true">N</span>
-            Atelier Nova
+            <span class="brand__mark" aria-hidden="true">V</span>
+            Maison Vallois
           </a>
-          <p>Studio digital indépendant basé à Lyon. Sites, applications et accompagnement sur mesure depuis 2015.</p>
+          <p>Entreprise de peinture en bâtiment installée à Beauvais. Intérieur, façades et revêtements dans toute l'Oise depuis 2009.</p>
           <div class="socials">
-            <a class="icon-btn" href="#" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.5 4.7 5.8V21h-4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg>
-            </a>
-            <a class="icon-btn" href="#" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+            <a class="icon-btn" href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H7.5v3h2.7v8z"/></svg>
             </a>
             <a class="icon-btn" href="#" aria-label="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a class="icon-btn" href="#" aria-label="Nous appeler">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4z"/></svg>
             </a>
           </div>
         </div>
 
         <div>
-          <h4>Services</h4>
+          <h4>Prestations</h4>
           <ul>
-            <li><a href="services.html">Sites vitrines</a></li>
-            <li><a href="services.html">Design UI/UX</a></li>
-            <li><a href="services.html">SEO &amp; performance</a></li>
-            <li><a href="services.html">Maintenance</a></li>
+            <li><a href="services.html">Peinture intérieure</a></li>
+            <li><a href="services.html">Façades &amp; extérieurs</a></li>
+            <li><a href="services.html">Revêtements muraux</a></li>
+            <li><a href="services.html">Sols souples</a></li>
           </ul>
         </div>
 
         <div>
           <h4>Entreprise</h4>
           <ul>
-            <li><a href="index.html#services">À propos</a></li>
+            <li><a href="index.html#prestations">Notre savoir-faire</a></li>
             <li><a href="tarifs.html">Tarifs</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html">Contact &amp; devis</a></li>
             <li><a href="mentions-legales.html">Mentions légales</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Contact</h4>
+          <h4>Nous joindre</h4>
           <ul>
-            <li><a href="mailto:bonjour@atelier-nova.fr">bonjour@atelier-nova.fr</a></li>
-            <li><a href="tel:+33400000000">+33 4 00 00 00 00</a></li>
-            <li>12 rue de la Fabrique<br>69001 Lyon</li>
+            <li><a href="tel:+33344000000">03 44 00 00 00</a></li>
+            <li><a href="mailto:contact@maison-vallois.fr">contact@maison-vallois.fr</a></li>
+            <li>18 rue des Peintres<br>60000 Beauvais</li>
+            <li>Du lundi au vendredi, 8 h – 18 h</li>
           </ul>
         </div>
       </div>
 
       <div class="footer__bottom">
-        <span>© <span data-current-year>2026</span> Atelier Nova. Tous droits réservés.</span>
-        <span>Site statique — HTML, CSS et JavaScript, sans dépendance.</span>
+        <span>© <span data-current-year>2026</span> Maison Vallois. Tous droits réservés.</span>
+        <span>Assurance décennale · Devis gratuit · Intervention dans toute l'Oise (60)</span>
       </div>
     </div>
   </footer>
