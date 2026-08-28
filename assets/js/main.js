@@ -60,16 +60,18 @@
   var navToggle = document.querySelector('.nav__toggle');
   var navLinks = document.querySelector('.nav__links');
 
-  function closeNav() {
+  function setNavOpen(open) {
     if (!navLinks || !navToggle) return;
-    navLinks.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
+    navLinks.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   }
+
+  function closeNav() { setNavOpen(false); }
 
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setNavOpen(!navLinks.classList.contains('is-open'));
     });
 
     navLinks.addEventListener('click', function (event) {
@@ -77,7 +79,16 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeNav();
+      if (event.key !== 'Escape' || !navLinks.classList.contains('is-open')) return;
+      closeNav();
+      navToggle.focus();   // on rend le focus au bouton qui a ouvert le menu
+    });
+
+    // Un clic en dehors du panneau ferme le menu
+    document.addEventListener('click', function (event) {
+      if (!navLinks.classList.contains('is-open')) return;
+      if (navLinks.contains(event.target) || navToggle.contains(event.target)) return;
+      closeNav();
     });
 
     window.addEventListener('resize', function () {
@@ -177,7 +188,18 @@
       var slot = wrapper.querySelector('.error');
       wrapper.classList.toggle('is-invalid', Boolean(message));
       field.setAttribute('aria-invalid', message ? 'true' : 'false');
-      if (slot) slot.textContent = message || '';
+      if (!slot) return;
+
+      slot.textContent = message || '';
+
+      // Le message n'est rattaché au champ que lorsqu'il existe : un
+      // aria-describedby permanent ferait annoncer un texte vide.
+      if (message) {
+        if (!slot.id) slot.id = (field.id || field.name) + '-error';
+        field.setAttribute('aria-describedby', slot.id);
+      } else {
+        field.removeAttribute('aria-describedby');
+      }
     };
 
     var validate = function (field) {
