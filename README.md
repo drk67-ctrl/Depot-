@@ -17,9 +17,13 @@ Site vitrine statique (HTML / CSS / JavaScript, sans dépendance ni build) pour 
 
 ## Contenu
 
-- `index.html` — page unique : accueil, la maison, produits, commandes, avis, infos & horaires, carte
-- `styles.css` — mise en page et thème (palette pain / caramel, responsive, mode réduit d'animations)
-- `script.js` — menu mobile, apparition au scroll, statut « ouvert / fermé » calculé en direct
+Tout le site tient dans un **unique fichier HTML** — styles et scripts inclus,
+aucun fichier annexe à déployer :
+
+- `index.html`
+  - la page : accueil, la maison, produits, commandes, avis, infos & horaires, carte
+  - `<style>` : mise en page et thème (palette pain / caramel, responsive, mode réduit d'animations)
+  - `<script>` : menu mobile, apparition au scroll, statut « ouvert / fermé » calculé en direct
 
 ## Lancer le site
 
@@ -37,7 +41,7 @@ python3 -m http.server 8000
 Ces éléments ne figuraient pas sur la fiche fournie et ont été renseignés de façon
 **indicative** — à confirmer auprès de la boulangerie puis à corriger :
 
-- **Horaires détaillés** (`index.html`, tableau `#hours`, et `HORAIRES` dans `script.js`) :
+- **Horaires détaillés** (tableau `#hours` et objet `HORAIRES` du script, dans `index.html`) :
   seule l'heure de fermeture (19h30) était connue. Le jour de fermeture hebdomadaire
   n'est pas renseigné.
 - **Liste des produits** : sélection typique d'une boulangerie-pâtisserie, à ajuster à la vitrine réelle.
